@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <meta name="theme-color" content="#2a1810">
+  <meta name="theme-color" content="#2b1a14">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="Botánico">
@@ -14,41 +14,41 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;0,9..144,900;1,9..144,500;1,9..144,700&family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;0,9..144,900;1,9..144,500;1,9..144,700&family=Nunito:ital,wght@0,400;0,500;0,600;0,700;0,800;1,500;1,700&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
   <style>
     :root {
-      /* Paleta tierra-madera-papel kraft envejecido (idéntica a index.html) */
-      --navy: #2a1810;        /* madera nogal oscuro */
-      --navy-deep: #14090a;   /* casi negro tostado */
-      --teal: #6b6b32;        /* olivo apagado */
-      --teal-soft: #c9bd96;   /* arpillera / lino crudo */
-      --mint: #8e8c4d;        /* oliva polvoriento */
-      --mint-bg: #d8c190;     /* kraft claro */
-      --orange: #9c3a1c;      /* sienna quemado */
-      --coral: #a85a35;       /* teja antigua */
-      --mustard: #b8862a;     /* ocre dorado viejo */
-      --yellow-pastel: #d6b878; /* miel envejecida */
-      --cream: #f6f0e0;       /* papel marfil claro */
-      --cream-bg: #efe7d4;    /* crema pálida */
-      --leaf-dark: #2f3618;
-      --white: #f5e8c8;
-      --text: #1a0e06;        /* tinta sepia oscura */
-      --text-muted: #5a4628;  /* sepia humo */
-      --wood-dark: #3d2415;
-      --wood-mid: #5a3a22;
-      --wood-light: #7a4d2d;
-      --green: #5b7034;       /* verde aceituna para "servido"/éxito */
+      /* Paleta Trattoria viva (idéntica a index.html): tomate · albahaca · dorado · mozzarella */
+      --navy: #2b1a14;        /* espresso cálido — texto, títulos, superficie oscura */
+      --navy-deep: #1c0f0a;   /* espresso intenso */
+      --teal: #4c8c3f;        /* verde albahaca */
+      --teal-soft: #cfe3b2;   /* albahaca claro / pistacho suave */
+      --mint: #5ba34a;        /* verde fresco */
+      --mint-bg: #e7f0d7;     /* verde pálido fresco (chips de ingredientes) */
+      --orange: #e03a2f;      /* ROJO TOMATE vivo — acción y acento principal */
+      --coral: #f26b4e;       /* tomate coral claro */
+      --mustard: #f0a52c;     /* dorado aceite de oliva / queso */
+      --yellow-pastel: #f8d98c; /* mantequilla cálida */
+      --cream: #fffbf3;       /* mozzarella / crema cálida (superficies) */
+      --cream-bg: #fbf4e8;    /* fondo general luminoso */
+      --leaf-dark: #2c4a23;
+      --white: #ffffff;
+      --text: #2b1a14;        /* espresso */
+      --text-muted: #8a6f57;  /* marrón cálido medio, legible */
+      --wood-dark: #2b1a14;
+      --wood-mid: #ead9bf;    /* passe-partout crema claro */
+      --wood-light: #f3e8d4;
+      --green: #3e9b43;       /* verde fresco para "servido"/éxito */
 
       --font-display: 'Fraunces', 'Playfair Display', Georgia, serif;
-      --font-body: 'Lora', Georgia, serif;
+      --font-body: 'Nunito', system-ui, -apple-system, 'Segoe UI', sans-serif;
       --font-script: 'Caveat', cursive;
 
-      --radius-lg: 4px;
-      --radius-md: 3px;
-      --radius-sm: 2px;
+      --radius-lg: 18px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
 
       --safe-b: env(safe-area-inset-bottom, 0px);
 
@@ -76,7 +76,7 @@
       min-height: 100vh;
     }
 
-    /* Textura papel kraft envejecido + manchas de tiempo (firma del estilo) */
+    /* Glows cálidos muy sutiles (sin textura envejecida ni multiply) */
     body::before {
       content: '';
       position: fixed;
@@ -84,11 +84,9 @@
       pointer-events: none;
       z-index: 0;
       background-image:
-        radial-gradient(ellipse at 15% 12%, rgba(58,30,15,0.06) 0, transparent 35%),
-        radial-gradient(ellipse at 85% 88%, rgba(58,30,15,0.08) 0, transparent 40%),
-        url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.92' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.18  0 0 0 0 0.11  0 0 0 0 0.04  0 0 0 0.08 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
-      opacity: 0.55;
-      mix-blend-mode: multiply;
+        radial-gradient(ellipse at 12% 6%, rgba(240,165,44,0.10) 0, transparent 44%),
+        radial-gradient(ellipse at 88% 94%, rgba(224,58,47,0.06) 0, transparent 46%);
+      opacity: 1;
     }
 
     a { color: inherit; text-decoration: none; }
@@ -127,17 +125,14 @@
        ============================================================ */
     .header {
       position: sticky; top: 0; z-index: 60;
-      background:
-        linear-gradient(rgba(20,9,5,0.96), rgba(20,9,5,0.96)),
-        repeating-linear-gradient(90deg, var(--wood-dark) 0px, var(--wood-mid) 40px, var(--wood-dark) 80px, var(--wood-light) 120px, var(--wood-dark) 160px);
-      background-blend-mode: multiply;
+      background: var(--navy);
       color: var(--cream);
       padding: 12px 16px;
       display: none;
       align-items: center;
       gap: 12px;
-      border-bottom: 3px double var(--mustard);
-      box-shadow: 0 4px 14px rgba(0,0,0,0.25);
+      border-bottom: 2px solid var(--orange);
+      box-shadow: 0 6px 18px rgba(43,26,20,0.20);
     }
     body.show-header .header { display: flex; }
     .header-brand { display: flex; flex-direction: column; line-height: 1; }
@@ -166,7 +161,7 @@
       border: 2px solid var(--cream);
       border-radius: var(--radius-md);
       padding: 6px 12px;
-      box-shadow: 0 3px 0 rgba(0,0,0,0.35);
+      box-shadow: 0 6px 16px rgba(43,26,20,0.22);
     }
     .header-mesa .label {
       font-size: 0.46rem; letter-spacing: 2px; text-transform: uppercase;
@@ -193,7 +188,7 @@
       display: flex; align-items: center; justify-content: center;
       font-size: 2.4rem; color: var(--navy);
       margin-bottom: 22px;
-      box-shadow: 0 6px 0 var(--navy);
+      box-shadow: 0 14px 30px rgba(43,26,20,0.14);
     }
     .state h2 {
       font-family: var(--font-display);
@@ -232,19 +227,19 @@
     .btn-primary {
       background: var(--navy); color: var(--cream);
       border: 2px solid var(--navy);
-      box-shadow: 0 4px 0 var(--navy-deep);
+      box-shadow: 0 8px 20px rgba(43,26,20,0.14);
     }
-    .btn-primary:active { background: var(--orange); border-color: var(--orange); transform: translateY(2px); box-shadow: 0 2px 0 var(--navy-deep); }
+    .btn-primary:active { background: var(--orange); border-color: var(--orange); transform: translateY(2px); box-shadow: 0 4px 12px rgba(43,26,20,0.12); }
     @media (hover: hover) {
-      .btn-primary:hover { background: var(--orange); border-color: var(--orange); transform: translateY(-2px); box-shadow: 0 6px 0 var(--navy-deep); }
+      .btn-primary:hover { background: var(--orange); border-color: var(--orange); transform: translateY(-2px); box-shadow: 0 14px 30px rgba(43,26,20,0.16); }
     }
     .btn-outline {
       border: 2px solid var(--navy); color: var(--navy); background: var(--cream);
-      box-shadow: 0 4px 0 var(--navy);
+      box-shadow: 0 8px 20px rgba(43,26,20,0.12);
     }
-    .btn-outline:active { background: var(--navy); color: var(--cream); transform: translateY(2px); box-shadow: 0 2px 0 var(--navy); }
+    .btn-outline:active { background: var(--navy); color: var(--cream); transform: translateY(2px); box-shadow: 0 4px 12px rgba(43,26,20,0.10); }
     @media (hover: hover) {
-      .btn-outline:hover { background: var(--navy); color: var(--cream); transform: translateY(-2px); box-shadow: 0 6px 0 var(--navy-deep); }
+      .btn-outline:hover { background: var(--navy); color: var(--cream); transform: translateY(-2px); box-shadow: 0 14px 30px rgba(43,26,20,0.16); }
     }
 
     /* ============================================================
@@ -309,7 +304,7 @@
       border-radius: var(--radius-sm);
       padding: 14px 36px;
       margin-bottom: 28px;
-      box-shadow: 0 4px 0 var(--navy);
+      box-shadow: 0 8px 20px rgba(43,26,20,0.12);
     }
     .welcome-mesa .label { font-size: 0.6rem; font-weight: 800; letter-spacing: 3px; text-transform: uppercase; color: var(--text-muted); }
     .welcome-mesa .num { font-family: var(--font-display); font-size: 2.6rem; color: var(--navy); line-height: 1; margin-top: 4px; }
@@ -317,7 +312,7 @@
       display: inline-flex; align-items: center; flex-wrap: wrap; justify-content: center;
       gap: 10px; margin-bottom: 30px;
       background: var(--cream); border: 2px solid var(--navy); border-radius: 2px;
-      padding: 10px 22px; box-shadow: 0 4px 0 var(--navy);
+      padding: 10px 22px; box-shadow: 0 8px 20px rgba(43,26,20,0.12);
     }
     .welcome-tagline .item { font-size: 0.66rem; font-weight: 800; letter-spacing: 2px; text-transform: uppercase; color: var(--navy); }
     .welcome-tagline .sep { color: var(--orange); }
@@ -342,7 +337,7 @@
       border: 1.5px solid var(--navy);
       border-radius: var(--radius-md);
       padding: 11px 14px;
-      box-shadow: 0 3px 0 var(--navy);
+      box-shadow: 0 6px 16px rgba(43,26,20,0.12);
     }
     .search-box svg { width: 18px; height: 18px; stroke: var(--navy); fill: none; stroke-width: 2; flex-shrink: 0; opacity: 0.7; }
     .search-box input {
@@ -374,11 +369,11 @@
       color: var(--navy); background: var(--cream);
       border: 1.5px solid var(--navy);
       border-radius: 2px;
-      box-shadow: 0 3px 0 var(--navy);
+      box-shadow: 0 6px 16px rgba(43,26,20,0.12);
       transition: background 0.2s, transform 0.12s;
     }
-    .tab:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--navy); }
-    .tab.active { background: var(--navy); color: var(--cream); box-shadow: 0 3px 0 var(--navy-deep); }
+    .tab:active { transform: translateY(2px); box-shadow: 0 2px 8px rgba(43,26,20,0.10); }
+    .tab.active { background: var(--navy); color: var(--cream); box-shadow: 0 6px 16px rgba(43,26,20,0.14); }
 
     /* Cabecera de categoría (ornamento) */
     .cat { padding: 30px 16px 8px; scroll-margin-top: calc(var(--h-header) + var(--h-search) + var(--h-tabs) + 8px); }
@@ -404,23 +399,19 @@
       display: flex; align-items: stretch; gap: 14px;
       width: 100%; text-align: left;
       background: var(--cream);
-      border: 1.5px solid var(--navy);
+      border: 1px solid rgba(43,26,20,0.06);
       border-radius: var(--radius-lg);
       padding: 12px;
-      box-shadow: 0 4px 0 var(--navy);
+      box-shadow: 0 6px 16px rgba(43,26,20,0.08);
       transition: transform 0.18s ease, box-shadow 0.18s ease;
       cursor: pointer; position: relative;
       -webkit-tap-highlight-color: transparent;
-      background-image:
-        linear-gradient(var(--cream), var(--cream)),
-        url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.7' numOctaves='2'/><feColorMatrix values='0 0 0 0 0.22  0 0 0 0 0.15  0 0 0 0 0.08  0 0 0 0.05 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
-      background-blend-mode: multiply;
     }
-    .dish:active { transform: translateY(2px); box-shadow: 0 2px 0 var(--navy); }
+    .dish:active { transform: translateY(1px) scale(0.995); box-shadow: 0 3px 10px rgba(43,26,20,0.10); }
     /* Tonos fijos por índice (clase) — estables al buscar/filtrar, a diferencia de nth-child */
     .dish.tone-1:not(.in-cart) { background-color: var(--yellow-pastel); }
     .dish.tone-2:not(.in-cart) { background-color: var(--teal-soft); }
-    .dish.in-cart { border-color: var(--orange); border-width: 2px; box-shadow: 0 4px 0 var(--orange); background-color: var(--cream); }
+    .dish.in-cart { border-color: var(--orange); border-width: 2px; box-shadow: 0 8px 20px rgba(224,58,47,0.28); background-color: var(--cream); }
 
     .dish-thumb {
       flex-shrink: 0;
@@ -431,7 +422,7 @@
       border: 1.5px solid var(--navy);
       display: flex; align-items: center; justify-content: center;
     }
-    .dish-thumb img { width: 100%; height: 100%; object-fit: cover; filter: sepia(0.2) saturate(0.92) contrast(1.04); }
+    .dish-thumb img { width: 100%; height: 100%; object-fit: cover; filter: saturate(1.08) contrast(1.03); }
     .dish-thumb .ph { width: 54%; height: 54%; color: var(--navy); opacity: 0.45; }
 
     .dish-info { flex: 1; min-width: 0; display: flex; flex-direction: column; }
@@ -466,7 +457,7 @@
       background: var(--navy); color: var(--cream);
       display: flex; align-items: center; justify-content: center;
       font-size: 1.5rem; font-weight: 700; line-height: 1;
-      box-shadow: 0 3px 0 var(--navy-deep);
+      box-shadow: 0 6px 16px rgba(43,26,20,0.14);
       transition: transform 0.12s, background 0.2s;
     }
     .add-btn:active { transform: scale(0.88); }
@@ -474,7 +465,7 @@
       display: flex; align-items: center;
       background: var(--orange); color: var(--cream);
       border-radius: 50px; padding: 3px; height: 44px;
-      box-shadow: 0 3px 0 rgba(0,0,0,0.28);
+      box-shadow: 0 6px 16px rgba(43,26,20,0.18);
     }
     .stepper button { width: 38px; height: 38px; display: flex; align-items: center; justify-content: center; font-size: 1.3rem; font-weight: 700; color: var(--cream); }
     .stepper button:active { transform: scale(0.85); }
@@ -517,7 +508,7 @@
       border-radius: var(--radius-md);
       padding: 13px 16px;
       display: flex; align-items: center; gap: 14px;
-      box-shadow: 0 4px 0 var(--navy-deep), 0 10px 22px rgba(0,0,0,0.28);
+      box-shadow: 0 12px 32px rgba(43,26,20,0.32);
       transform: translateY(160%);
       transition: transform 0.38s cubic-bezier(0.2,0.8,0.2,1);
       cursor: pointer;
@@ -587,7 +578,7 @@
       overflow: hidden; flex-shrink: 0;
       border-radius: 23px 23px 0 0;
     }
-    .dsh-photo img { width: 100%; height: 100%; object-fit: cover; filter: sepia(0.2) saturate(0.92) contrast(1.04); display: block; }
+    .dsh-photo img { width: 100%; height: 100%; object-fit: cover; filter: saturate(1.08) contrast(1.03); display: block; }
     .dsh-photo.no-image { display: flex; align-items: center; justify-content: center; }
     .dsh-photo.no-image .ph { width: 38%; max-width: 150px; color: var(--teal); opacity: 0.5; }
     .dsh-photo-close {
@@ -655,7 +646,7 @@
       border-top: 2px dotted rgba(42,24,16,0.22);
       background: var(--cream);
     }
-    .dsh-foot .stepper { background: var(--cream-bg); color: var(--navy); border: 1.5px solid var(--navy); box-shadow: 0 3px 0 var(--navy); height: 48px; padding: 4px; }
+    .dsh-foot .stepper { background: var(--cream-bg); color: var(--navy); border: 1.5px solid var(--navy); box-shadow: 0 6px 16px rgba(43,26,20,0.12); height: 48px; padding: 4px; }
     .dsh-foot .stepper button { color: var(--navy); width: 36px; height: 36px; font-size: 1.4rem; }
     .dsh-foot .stepper .n { font-size: 1.1rem; min-width: 28px; }
     .dsh-add {
@@ -666,10 +657,10 @@
       font-family: var(--font-body); font-size: 0.76rem; font-weight: 800;
       letter-spacing: 1.5px; text-transform: uppercase;
       display: flex; align-items: center; justify-content: center; gap: 10px;
-      box-shadow: 0 4px 0 var(--navy-deep);
+      box-shadow: 0 8px 20px rgba(43,26,20,0.14);
       transition: transform 0.12s;
     }
-    .dsh-add:active { transform: translateY(2px); box-shadow: 0 2px 0 var(--navy-deep); }
+    .dsh-add:active { transform: translateY(2px); box-shadow: 0 4px 12px rgba(43,26,20,0.12); }
     .dsh-add .amt { font-family: var(--font-display); }
 
     /* ----- CART SHEET ----- */
@@ -715,10 +706,10 @@
       font-family: var(--font-body); font-size: 0.82rem; font-weight: 800;
       letter-spacing: 2px; text-transform: uppercase;
       display: flex; align-items: center; justify-content: center; gap: 10px;
-      box-shadow: 0 5px 0 var(--navy-deep);
+      box-shadow: 0 10px 24px rgba(43,26,20,0.16);
       transition: transform 0.12s;
     }
-    .btn-confirm:active { transform: translateY(3px); box-shadow: 0 2px 0 var(--navy-deep); }
+    .btn-confirm:active { transform: translateY(3px); box-shadow: 0 4px 12px rgba(43,26,20,0.12); }
     .btn-confirm:disabled { background: var(--text-muted); border-color: var(--text-muted); box-shadow: none; opacity: 0.7; cursor: not-allowed; }
 
     /* ============================================================
@@ -747,7 +738,7 @@
       width: 100%; max-width: 380px;
       background: var(--cream); border: 2px solid var(--navy);
       border-radius: var(--radius-md); padding: 22px;
-      box-shadow: 0 5px 0 var(--navy); margin-bottom: 22px;
+      box-shadow: 0 10px 24px rgba(43,26,20,0.14); margin-bottom: 22px;
     }
     .confirm-card-top {
       display: flex; justify-content: space-between; align-items: center;
@@ -760,31 +751,6 @@
     .confirm-card-top .val { font-family: var(--font-display); font-size: 1.5rem; color: var(--navy); line-height: 1; }
     .confirm-card-top .val.orange { color: var(--orange); }
 
-    /* Tracker estado */
-    .tracker { display: flex; align-items: flex-start; justify-content: space-between; }
-    .track-step { display: flex; flex-direction: column; align-items: center; flex: 0 0 auto; width: 33%; }
-    .track-dot {
-      width: 42px; height: 42px; border-radius: 50%;
-      background: var(--cream-bg); border: 2px solid rgba(42,24,16,0.3);
-      color: rgba(42,24,16,0.4);
-      display: flex; align-items: center; justify-content: center;
-      transition: all 0.4s ease;
-    }
-    .track-dot svg { width: 20px; height: 20px; stroke: currentColor; fill: none; stroke-width: 2; }
-    .track-lbl { font-size: 0.6rem; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; color: var(--text-muted); margin-top: 8px; line-height: 1.2; max-width: 80px; }
-    .track-bar { flex: 1; height: 3px; background: rgba(42,24,16,0.18); margin-top: 20px; border-radius: 2px; transition: background 0.4s ease; }
-    .track-step.active .track-dot {
-      background: var(--orange); border-color: var(--orange); color: var(--cream);
-      box-shadow: 0 4px 12px rgba(156,58,28,0.4);
-      transform: scale(1.08);
-    }
-    .track-step.done .track-dot { background: var(--green); border-color: var(--green); color: var(--cream); }
-    .track-step.active .track-lbl, .track-step.done .track-lbl { color: var(--navy); }
-    .track-bar.fill { background: var(--green); }
-    .pulse-ring { animation: pulse-ring 1.6s ease-in-out infinite; }
-    @keyframes pulse-ring { 0%,100% { box-shadow: 0 0 0 0 rgba(156,58,28,0.4); } 50% { box-shadow: 0 0 0 8px rgba(156,58,28,0); } }
-
-    .confirm-status-msg { font-size: 0.86rem; color: var(--navy); font-weight: 600; margin: 6px 0 0; min-height: 22px; }
     .confirm-actions { display: flex; flex-direction: column; gap: 12px; width: 100%; max-width: 380px; margin-top: 4px; }
     .confirm-actions .btn { width: 100%; }
     .confirm-foot { margin-top: 24px; font-size: 0.72rem; color: var(--text-muted); line-height: 1.5; }
@@ -1088,8 +1054,8 @@
   <!-- ==================== CONFIRMACIÓN ==================== -->
   <section class="confirm" id="confirm">
     <div class="confirm-check">✓</div>
-    <h2>Pedido <em>recibido</em></h2>
-    <p class="lead">¡Gracias! Tu pedido ya va camino de la cocina. Te lo serviremos en la mesa en unos minutos.</p>
+    <h2>¡Pedido <em>confirmado</em>!</h2>
+    <p class="lead">¡Gracias! Hemos enviado tu pedido a la cocina. ¿Te apetece algo más? Puedes seguir pidiendo desde la misma mesa.</p>
 
     <div class="confirm-card">
       <div class="confirm-card-top">
@@ -1102,27 +1068,10 @@
           <div class="val orange" id="confirmTotal">--</div>
         </div>
       </div>
-      <div class="tracker" id="tracker">
-        <div class="track-step" data-step="0">
-          <div class="track-dot"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></div>
-          <div class="track-lbl">Recibido</div>
-        </div>
-        <div class="track-bar" data-bar="0"></div>
-        <div class="track-step" data-step="1">
-          <div class="track-dot"><svg viewBox="0 0 24 24"><path d="M12 2v4M12 2a7 7 0 0 0-7 7c0 3 2 4 2 7h10c0-3 2-4 2-7a7 7 0 0 0-7-7zM6 21h12"/></svg></div>
-          <div class="track-lbl">En el horno</div>
-        </div>
-        <div class="track-bar" data-bar="1"></div>
-        <div class="track-step" data-step="2">
-          <div class="track-dot"><svg viewBox="0 0 24 24"><path d="M3 11h18M12 11V4M5 11a7 7 0 0 0 14 0"/></svg></div>
-          <div class="track-lbl">Servido</div>
-        </div>
-      </div>
-      <p class="confirm-status-msg" id="confirmStatusMsg" role="status" aria-live="polite">Cocina ha recibido tu pedido…</p>
     </div>
 
     <div class="confirm-actions">
-      <button class="btn btn-primary" id="btnOtroPedido" type="button">Pedir algo más</button>
+      <button class="btn btn-primary" id="btnOtroPedido" type="button">Seguir pidiendo</button>
     </div>
     <p class="confirm-foot">Te atenderemos en la mesa para cualquier cosa.<br>Buen provecho 🍕</p>
   </section>
@@ -1390,7 +1339,7 @@
       $('welcomeMesaNum').textContent = MESA_LABEL;
 
       if (DEMO) {
-        CATS = demoCategories();
+        CATS = orderCats(demoCategories());
         renderMenu(CATS);
         applyPreview();
         return;
@@ -1416,7 +1365,7 @@
 
         const { data: rows, error: errCarta } = await sb.from('carta_publica').select('*');
         if (errCarta) throw errCarta;
-        CATS = groupCarta(rows || []);
+        CATS = orderCats(groupCarta(rows || []));
         renderMenu(CATS);
         setStage('welcome');
       } catch (e) {
@@ -1424,7 +1373,7 @@
         // Fallback elegante a demo si Supabase falla (mantiene la interfaz usable).
         document.body.classList.add('is-demo');
         demoMode = true;
-        CATS = demoCategories();
+        CATS = orderCats(demoCategories());
         renderMenu(CATS);
         setStage('welcome');
       }
@@ -1485,6 +1434,21 @@
         }
       }
       return [...cats.values()].sort((a, b) => (a.orden || 0) - (b.orden || 0));
+    }
+
+    // Orden de servicio en mesa: primero bebidas, luego entrantes, luego pizzas/comida.
+    // Centralizado aquí para que aplique igual en demo y en producción (Supabase).
+    const CAT_ORDER = [
+      'bebidas', 'entrantes',
+      'pizzas-novedades', 'pizzas-clasicas', 'pizzas-especiales',
+      'pasta', 'ensaladas', 'postres', 'vinos',
+    ];
+    function orderCats(cats) {
+      const rank = (id) => {
+        const i = CAT_ORDER.indexOf(id);
+        return i === -1 ? CAT_ORDER.length : i; // categorías desconocidas → al final, manteniendo su orden
+      };
+      return [...cats].sort((a, b) => rank(a.id) - rank(b.id));
     }
 
     // ============================================================
@@ -1926,60 +1890,15 @@
       $('confirmTotal').textContent = fmt(total) + ' €';
       setStage('confirm');
       window.scrollTo({ top: 0, behavior: 'instant' });
-      setTrackerState('nuevo');
-      startStatusTracking();
-      // Vaciar carrito para un posible segundo pedido
+      // Vaciar carrito para poder seguir pidiendo (p. ej. más bebidas)
       cart.clear();
       refreshAllRows();
       updateCartUI();
     }
 
-    const STATUS_MAP = {
-      nuevo:      { idx: 0, msg: 'Cocina ha recibido tu pedido…' },
-      preparando: { idx: 1, msg: '¡Manos a la masa! Tu pedido está en el horno.' },
-      servido:    { idx: 2, msg: '¡Listo! Que aproveche 🍕' },
-      cancelado:  { idx: -1, msg: 'Tu pedido fue cancelado. Pregunta al personal.' },
-    };
-    function setTrackerState(estado) {
-      const info = STATUS_MAP[estado] || STATUS_MAP.nuevo;
-      $('confirmStatusMsg').textContent = info.msg;
-      const steps = document.querySelectorAll('.track-step');
-      const bars = document.querySelectorAll('.track-bar');
-      steps.forEach((s, i) => {
-        s.classList.remove('active', 'done');
-        s.querySelector('.track-dot').classList.remove('pulse-ring');
-        if (info.idx < 0) return;
-        if (i < info.idx) s.classList.add('done');
-        else if (i === info.idx) { s.classList.add(estado === 'servido' ? 'done' : 'active'); if (estado !== 'servido') s.querySelector('.track-dot').classList.add('pulse-ring'); }
-      });
-      bars.forEach((b, i) => b.classList.toggle('fill', info.idx > i));
-    }
-
     function stopStatusTracking() {
       if (statusTimer) { clearInterval(statusTimer); statusTimer = null; }
       demoTimers.forEach(clearTimeout); demoTimers = [];
-    }
-    function startStatusTracking() {
-      stopStatusTracking();
-      if (demoMode || !sb || !pedidoId || pedidoId === 'demo') {
-        // Demo: progresión simulada para mostrar el tracker en vivo
-        demoTimers.push(setTimeout(() => setTrackerState('preparando'), 4500));
-        demoTimers.push(setTimeout(() => setTrackerState('servido'), 11000));
-        return;
-      }
-      let tries = 0;
-      statusTimer = setInterval(async () => {
-        tries++;
-        try {
-          const { data, error } = await sb.rpc('get_estado_pedido', { p_id: pedidoId });
-          if (!error && data && data.length) {
-            const estado = data[0].estado;
-            setTrackerState(estado);
-            if (estado === 'servido' || estado === 'cancelado') clearInterval(statusTimer);
-          }
-        } catch (e) { /* reintenta */ }
-        if (tries > 120) clearInterval(statusTimer); // ~12 min máx
-      }, 6000);
     }
 
     // ============================================================
