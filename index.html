@@ -337,6 +337,39 @@
       filter: saturate(1.08) contrast(1.03);
       display: block;
     }
+    /* Vídeo vertical del inicio: conserva toda la imagen sin recortar. */
+    .hero-photo-frame .hero-video {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: contain;
+      background: var(--wood-dark);
+    }
+    .hero-photo-frame .hero-video[hidden],
+    .hero-photo-frame .hero-video-toggle[hidden] { display: none; }
+    .hero-photo-frame.is-video {
+      aspect-ratio: 9 / 16;
+      max-width: 380px;
+    }
+    .hero-photo-frame.is-video .hero-video-fallback { display: none; }
+    .hero-video-toggle {
+      position: absolute;
+      right: 12px;
+      bottom: 12px;
+      z-index: 6;
+      border: 1px solid rgba(255,255,255,.7);
+      border-radius: 999px;
+      background: rgba(0,0,0,.65);
+      color: #fff;
+      padding: 8px 12px;
+      font: inherit;
+      font-size: .75rem;
+      cursor: pointer;
+    }
+    .hero-video-toggle:focus-visible { outline: 2px solid white; outline-offset: 3px; }
+    @media (max-width: 880px) {
+      .hero-photo-frame.is-video { max-width: 320px; }
+    }
     /* Cinta adhesiva vintage en la esquina superior */
     .hero-photo-frame::before {
       content: '';
@@ -2222,7 +2255,45 @@
     <div class="hero-grid">
       <div class="hero-photo">
         <div class="hero-photo-frame">
-          <img src="images/dos-pizzas-mesa.png" alt="Pizzas artesanales recién salidas del horno de leña">
+          <img class="hero-video-fallback" src="images/dos-pizzas-mesa.png" alt="Pizzas artesanales recién salidas del horno de leña">
+          <video class="hero-video" data-src="images/VIDEO-2026-12-07-17-20-36.mp4" autoplay muted loop playsinline preload="none" aria-label="Vídeo de Botánico" hidden></video>
+          <button type="button" class="hero-video-toggle" hidden>Pausar vídeo</button>
+          <script>
+            (() => {
+              const frame = document.currentScript.parentElement;
+              const video = frame.querySelector('.hero-video');
+              const toggle = frame.querySelector('.hero-video-toggle');
+              const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+              const fallback = () => {
+                video.pause();
+                video.hidden = true;
+                toggle.hidden = true;
+                frame.classList.remove('is-video');
+              };
+              const show = () => {
+                if (motion.matches) { fallback(); return; }
+                video.hidden = false;
+                toggle.hidden = false;
+                frame.classList.add('is-video');
+                toggle.textContent = 'Pausar vídeo';
+              };
+              const start = () => {
+                if (motion.matches) { fallback(); return; }
+                video.muted = true;
+                if (!video.getAttribute('src')) video.src = video.dataset.src;
+                video.play().catch(fallback);
+              };
+              video.addEventListener('playing', show);
+              video.addEventListener('error', fallback);
+              video.addEventListener('pause', () => { toggle.textContent = 'Reproducir vídeo'; });
+              toggle.addEventListener('click', () => {
+                if (video.paused) video.play().catch(fallback);
+                else video.pause();
+              });
+              if (motion.addEventListener) motion.addEventListener('change', start);
+              start();
+            })();
+          </script>
         </div>
         <div class="hero-photo-badge">
           <span class="badge-top">✦ Forno ✦</span>
